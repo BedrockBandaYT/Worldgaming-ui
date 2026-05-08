@@ -55,9 +55,9 @@ export default function Lobby() {
   ];
 
   return (
-    <div className="space-y-4 animate-in fade-in duration-500 max-w-[1400px] mx-auto pb-24">
+    <div className="space-y-4 animate-in fade-in duration-500 max-w-[1400px] mx-auto pb-24 lg:pb-8 pt-0 sm:pt-4">
       {/* Announcement Bar */}
-      <div className="bg-red-600 py-2 -mx-4 px-4 flex items-center justify-center overflow-hidden">
+      <div className="bg-red-600 py-2 px-4 flex items-center justify-center overflow-hidden w-full">
          <motion.div 
            animate={{ x: [1000, -1000] }}
            transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
@@ -68,7 +68,7 @@ export default function Lobby() {
       </div>
 
       {/* Upcoming Horizontal Scroll */}
-      <div className="flex gap-2 overflow-x-auto pb-4 -mx-4 px-4 scrollbar-hide">
+      <div className="flex gap-2 overflow-x-auto pb-4 px-4 sm:px-0 scrollbar-hide">
          {[
            { teams: 'Rajasthan Royals V Gujarat Titans', time: '09/05/2026 19:30' },
            { teams: 'Chennai Super Kings V Lucknow Super Giants', time: '10/05/2026 15:30' },
@@ -90,12 +90,12 @@ export default function Lobby() {
       </div>
 
       {/* New Event Header */}
-      <div className="bg-red-600/90 py-1.5 -mx-4 px-4 flex items-center justify-center border-y border-red-500/30">
+      <div className="bg-red-600/90 py-1.5 px-4 flex items-center justify-center border-y border-red-500/30">
          <h2 className="text-sm font-black italic tracking-widest text-[#FFD700] uppercase drop-shadow-md">IPL 2026</h2>
       </div>
 
       {/* Tier 1 Navigation */}
-      <div className="bg-[#15181F] border-b border-[#2A2D35] -mx-4 px-4 overflow-x-auto scrollbar-hide shadow-2xl">
+      <div className="bg-[#15181F] border-b border-[#2A2D35] px-4 sm:px-0 overflow-x-auto scrollbar-hide shadow-2xl">
         <div className="flex items-center min-w-max">
           {tier1Tabs.map((tab) => (
             <button
@@ -113,7 +113,7 @@ export default function Lobby() {
       </div>
 
       {/* Tier 2: Sports Icons */}
-      <div className="bg-[#0A0C10] py-4 -mx-4 px-4 border-b border-[#2A2D35] overflow-x-auto scrollbar-hide">
+      <div className="bg-[#0A0C10] py-4 border-b border-[#2A2D35] overflow-x-auto scrollbar-hide px-4 sm:px-0">
         <div className="flex items-center gap-6 min-w-max px-4">
           {sports.map((sport) => {
             const Icon = sport.icon;
@@ -148,7 +148,7 @@ export default function Lobby() {
       </div>
 
       {/* Tier 3: Sub Filters & View By */}
-      <div className="flex items-center justify-between gap-2 overflow-x-scroll scrollbar-hide py-3 -mx-4 px-4 border-b border-[#2A2D35]">
+      <div className="flex items-center justify-between gap-2 overflow-x-scroll scrollbar-hide py-3 border-b border-[#2A2D35] px-4 sm:px-0">
         <div className="flex items-center gap-2">
           {subFilters.map((filter) => (
             <button
@@ -175,7 +175,7 @@ export default function Lobby() {
       </div>
 
       {/* Compact Match List */}
-      <div className="space-y-1">
+      <div className="space-y-1 px-4 sm:px-0">
         <div className="bg-[#15181F] flex items-center justify-between p-2 rounded-t-lg border-x border-t border-[#2A2D35]">
           <div className="flex items-center gap-2">
             <div className="w-1 h-3 bg-red-600 rounded-full"></div>

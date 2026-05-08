@@ -64,18 +64,18 @@ export default function Header() {
 
         <div className="flex items-center gap-3 sm:gap-6">
            <div className="flex flex-col items-end gap-0.5">
-              <div className="flex items-center gap-1.5 px-2 py-1 bg-emerald-500/10 rounded-full border border-emerald-500/20">
+              <Link to="/wallet" className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/10 rounded-full border border-emerald-500/20 hover:bg-emerald-500/20 transition-all shadow-[0_0_15px_rgba(16,185,129,0.1)]">
                 <Wallet className="w-3.5 h-3.5 text-emerald-500" />
-                <span className="text-xs font-black text-[#E4E6EB]">{formatCurrency(user?.balance || 0)}</span>
-              </div>
+                <span className="text-xs font-black text-emerald-400 italic">{formatCurrency(user?.balance || 0)}</span>
+              </Link>
               <div className="flex items-center gap-2">
-                <span className="text-[9px] font-bold text-gray-500 uppercase tracking-widest hidden sm:inline">
-                  Exp: 0.00
-                </span>
                 <div 
-                  className="flex items-center gap-1 group cursor-pointer relative"
+                  className="flex items-center gap-1.5 px-2 py-1 group cursor-pointer relative"
                   onClick={() => setShowUserMenu(!showUserMenu)}
                 >
+                  <div className="w-6 h-6 rounded-full bg-emerald-600/20 border border-emerald-500/30 flex items-center justify-center">
+                    <UserIcon className="w-3 h-3 text-emerald-500" />
+                  </div>
                   <span className="text-[10px] sm:text-[11px] font-black text-white italic truncate max-w-[80px] sm:max-w-none">{user?.username || 'Guest'}</span>
                   <ChevronDown className={cn("w-3 h-3 text-gray-500 transition-transform", showUserMenu && "rotate-180")} />
                   

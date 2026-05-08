@@ -25,7 +25,7 @@ export default function BettingHistory() {
   }, [filter]);
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8 animate-in fade-in duration-700 pb-20">
+    <div className="max-w-5xl mx-auto space-y-8 animate-in fade-in duration-700 px-4 sm:px-0 pt-4 pb-20">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.1)]">

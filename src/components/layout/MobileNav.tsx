@@ -14,7 +14,7 @@ export default function MobileNav() {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 h-16 glass flex items-center justify-around px-6 border-t border-neutral-800 lg:hidden">
+    <nav className="fixed bottom-0 left-0 right-0 h-16 glass flex items-center justify-around px-6 border-t border-[#2A2D35] lg:hidden z-[100]">
       {navs.map((nav) => {
         const Icon = nav.icon;
         const isActive = location.pathname === nav.to;

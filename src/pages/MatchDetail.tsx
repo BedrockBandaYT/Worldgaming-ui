@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
@@ -13,11 +13,36 @@ import {
   Ticket
 } from 'lucide-react';
 import { bettingService } from '../services/bettingService';
-import { Match } from '../types';
+import { Match, Selection } from '../types';
 import { useBetSlipStore, useAuthStore } from '../store';
 import LiveScoreboard from '../components/betting/LiveScoreboard';
 import BetSlip from '../components/betting/BetSlip';
 import { cn } from '../lib/utils';
+
+const OddsDisplay = ({ odds, isLay = false }: { odds: number, isLay?: boolean }) => {
+  const [flash, setFlash] = useState<'up' | 'down' | null>(null);
+  const prevOdds = useRef(odds);
+
+  useEffect(() => {
+    if (odds > prevOdds.current) {
+      setFlash('up');
+      setTimeout(() => setFlash(null), 1000);
+    } else if (odds < prevOdds.current) {
+      setFlash('down');
+      setTimeout(() => setFlash(null), 1000);
+    }
+    prevOdds.current = odds;
+  }, [odds]);
+
+  return (
+    <span className={cn(
+      "text-[12px] font-black text-[#0A0C10] italic leading-none transition-colors",
+      flash === 'up' ? "text-emerald-800" : flash === 'down' ? "text-red-800" : ""
+    )}>
+      {(isLay ? odds + 0.1 : odds).toFixed(2)}
+    </span>
+  );
+};
 
 export default function MatchDetail() {
   const { id } = useParams();
@@ -46,7 +71,7 @@ export default function MatchDetail() {
     };
     
     fetchMatch();
-    const interval = setInterval(fetchMatch, 5000);
+    const interval = setInterval(fetchMatch, 2000);
     return () => clearInterval(interval);
   }, [id]);
 
@@ -61,7 +86,7 @@ export default function MatchDetail() {
   if (!match) return <div className="p-8 text-center text-neutral-500">Match not found...</div>;
 
   return (
-    <div className="flex flex-col gap-4 animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div className="flex flex-col gap-4 animate-in fade-in slide-in-from-bottom-4 duration-700 px-4 sm:px-0 pt-4 pb-16">
       {/* Navigation / Header */}
       <div className="flex items-center justify-between bg-[#15181F] p-3 rounded-xl border border-[#2A2D35]">
         <div className="flex items-center gap-3">
@@ -79,8 +104,8 @@ export default function MatchDetail() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-20 lg:pb-12">
-        <div className="lg:col-span-8 space-y-4">
+      <div className="grid grid-cols-1 gap-6 pb-20 lg:pb-12 max-w-[1000px] mx-auto w-full">
+        <div className="space-y-4">
           
           {/* Premium Live Scoreboard */}
           <div className="bg-[#0A0C10] rounded-2xl overflow-hidden border border-[#2A2D35] shadow-2xl relative group">
@@ -240,7 +265,7 @@ export default function MatchDetail() {
                                               "bg-[#72bbef] hover:bg-[#82cbff]"
                                             )}
                                           >
-                                            <span className="text-[12px] font-black text-[#0A0C10] italic leading-none">{selection.odds.toFixed(2)}</span>
+                                            <OddsDisplay odds={selection.odds} />
                                             <span className="text-[8px] font-black text-[#0A0C10]/40 uppercase tracking-tighter mt-0.5">1.2K</span>
                                           </button>
      
@@ -253,7 +278,7 @@ export default function MatchDetail() {
                                               "bg-[#faa9ba] hover:bg-[#ffb9ca]"
                                             )}
                                           >
-                                            <span className="text-[12px] font-black text-[#0A0C10] italic leading-none">{(selection.odds + 0.1).toFixed(2)}</span>
+                                            <OddsDisplay odds={selection.odds} isLay />
                                             <span className="text-[8px] font-black text-[#0A0C10]/40 uppercase tracking-tighter mt-0.5">500</span>
                                           </button>
                                        </div>
@@ -326,34 +351,6 @@ export default function MatchDetail() {
              })}
           </div>
         </div>
-
-        <div className="hidden lg:block lg:col-span-4 lg:sticky lg:top-24 h-fit">
-          <BetSlip />
-        </div>
-
-        {/* Floating Bet Slip Toggle for Mobile */}
-        <div className="lg:hidden fixed bottom-6 right-6 z-[60]">
-           <button 
-             onClick={() => {
-                // Focus or open a bottom sheet version of BetSlip
-                // For now just toggle a state or scroll to bottom
-                document.getElementById('mobile-betslip')?.scrollIntoView({ behavior: 'smooth' });
-             }}
-             className="w-14 h-14 bg-emerald-600 rounded-full flex items-center justify-center shadow-2xl border-2 border-emerald-400/20 text-white relative"
-           >
-              <Ticket className="w-6 h-6" />
-              {selections.length > 0 && (
-                <span className="absolute -top-1 -right-1 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-[10px] font-black border-2 border-[#0A0C10]">
-                   {selections.length}
-                </span>
-              )}
-           </button>
-        </div>
-      </div>
-
-      {/* Mobile BetSlip Tranche - at bottom of scroll */}
-      <div id="mobile-betslip" className="lg:hidden mt-8 border-t border-[#2A2D35] pt-4">
-         <BetSlip />
       </div>
     </div>
   );

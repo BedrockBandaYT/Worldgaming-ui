@@ -33,8 +33,8 @@ const App = () => {
         <Header />
         
         <main className={cn(
-          "pb-20 lg:pb-0",
-          isAdmin ? "lg:ml-64 p-8 bg-[#0A0C10] min-h-screen" : "container mx-auto p-4"
+          "pb-20 lg:pb-0 min-h-screen",
+          isAdmin ? "lg:ml-64 p-8 bg-[#0A0C10]" : "container max-w-[1400px] mx-auto p-0 sm:p-4"
         )}>
           <Routes>
             {/* User Routes */}

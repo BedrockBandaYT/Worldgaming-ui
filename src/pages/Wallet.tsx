@@ -70,7 +70,7 @@ export default function Wallet() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 animate-in slide-in-from-bottom-4 duration-700">
+    <div className="max-w-4xl mx-auto space-y-8 animate-in slide-in-from-bottom-4 duration-700 px-4 sm:px-0 pt-4 pb-16">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Balance Card */}
         <div className="glass rounded-[2rem] p-8 relative overflow-hidden border-neutral-800 shadow-emerald-950/10">
