@@ -43,8 +43,11 @@ export default function Login() {
                />
              </div>
 
-             <button 
-               onClick={() => login(username || 'ArjunK')}
+              <button 
+               onClick={() => {
+                   const success = login(username, pw);
+                   if (!success) alert('Invalid credentials');
+               }}
                className="w-full h-14 sm:h-16 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-black italic text-xl tracking-tighter uppercase transition-all shadow-xl shadow-emerald-900/40 active:scale-[0.98] mt-4"
              >
                 Establish Connection
@@ -53,7 +56,7 @@ export default function Login() {
            
            <div className="mt-8 pt-6 border-t border-[#2A2D35]/50 flex flex-col items-center gap-4">
               <p className="text-[9px] font-bold text-gray-600 uppercase tracking-widest leading-relaxed max-w-[280px]">
-                Hardware validation required for high-limit access roles. Contact supervisor for token sync.
+                Welcome to World Gaming Platform. By logging in you agree to the terms of service.
               </p>
            </div>
         </div>

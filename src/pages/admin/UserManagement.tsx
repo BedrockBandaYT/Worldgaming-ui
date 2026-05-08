@@ -12,46 +12,46 @@ export default function UserManagement() {
   ]);
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-700">
+    <div className="space-y-8 animate-in fade-in duration-700 mt-16">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-3xl font-black italic tracking-tighter uppercase text-[#E4E6EB]">User <span className="text-emerald-500">Ledger</span></h2>
-          <p className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest">Full control over operator-provisioned accounts</p>
+          <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Full control over operator-provisioned accounts</p>
         </div>
-        <button className="flex items-center gap-2 bg-emerald-600 text-white px-6 py-3 rounded-2xl font-black italic uppercase tracking-tighter hover:bg-emerald-500 transition-all active:scale-[0.98] shadow-lg shadow-emerald-900/40">
+        <button className="flex items-center gap-2 bg-emerald-600/10 text-emerald-400 px-6 py-3 rounded-2xl font-black italic uppercase tracking-tighter hover:bg-emerald-500/20 transition-all border border-emerald-500/20 active:scale-[0.98] shadow-lg shadow-emerald-950/20">
            <UserPlus className="w-5 h-5" />
            Provision Account
         </button>
       </div>
 
-      <div className="bg-[#15181F] rounded-[2rem] border border-[#2A2D35] overflow-hidden shadow-2xl">
-        <div className="p-6 border-b border-[#2A2D35] bg-[#0F1115]/50 flex items-center gap-4">
+      <div className="bg-[#15181F] rounded-3xl border border-[#2A2D35] overflow-hidden shadow-sm">
+        <div className="p-6 border-b border-[#2A2D35] bg-[#0A0C10]/50 flex items-center gap-4">
            <div className="relative flex-1">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600 w-5 h-5" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 w-5 h-5" />
               <input 
                 type="text" 
                 placeholder="Search by ID, Username, or Agent..."
-                className="w-full h-12 bg-[#0A0C10] border border-[#2A2D35] rounded-xl pl-12 pr-4 font-bold text-sm text-white focus:border-emerald-500 outline-none transition-all"
+                className="w-full h-12 bg-[#0A0C10] border border-[#2A2D35] rounded-xl pl-12 pr-4 font-bold text-sm text-white focus:border-emerald-500/50 outline-none transition-all placeholder-gray-600 shadow-inner"
               />
            </div>
            <div className="flex gap-2">
-              <button className="px-4 py-2 rounded-xl border border-[#2A2D35] text-[10px] font-black uppercase text-gray-400 hover:text-white transition-all bg-[#0A0C10]">Filter</button>
-              <button className="px-4 py-2 rounded-xl border border-[#2A2D35] text-[10px] font-black uppercase text-gray-400 hover:text-white transition-all bg-[#0A0C10]">Export</button>
+              <button className="px-4 py-2 rounded-xl border border-[#2A2D35] text-[10px] font-black uppercase text-gray-500 hover:text-emerald-400 transition-all bg-[#0A0C10]">Filter</button>
+              <button className="px-4 py-2 rounded-xl border border-[#2A2D35] text-[10px] font-black uppercase text-gray-500 hover:text-emerald-400 transition-all bg-[#0A0C10]">Export</button>
            </div>
         </div>
 
         <div className="overflow-x-auto">
            <table className="w-full text-left">
-              <thead className="bg-[#0F1115] text-gray-500 border-b border-[#2A2D35]">
+              <thead className="bg-[#0A0C10] text-gray-500 border-b border-[#2A2D35]">
                  <tr>
-                    <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest italic tracking-wider">User Identity</th>
-                    <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest italic tracking-wider">Wallet Status</th>
-                    <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest italic tracking-wider">Role</th>
-                    <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest italic tracking-wider">Status</th>
-                    <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest italic tracking-wider text-center">Actions</th>
+                    <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest">User Identity</th>
+                    <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest">Wallet Status</th>
+                    <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest">Role</th>
+                    <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest">Status</th>
+                    <th className="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-center">Actions</th>
                  </tr>
               </thead>
-              <tbody className="divide-y divide-[#2A2D35]/50">
+              <tbody className="divide-y divide-[#2A2D35]">
                  {users.map((user) => (
                    <tr key={user.id} className="hover:bg-emerald-500/[0.02] transition-colors group">
                       <td className="px-6 py-4">

@@ -5,7 +5,8 @@ import { User, Bet, Transaction } from './types';
 interface AuthState {
   user: User | null;
   isAdmin: boolean;
-  login: (username: string) => void;
+  login: (username: string, password?: string) => boolean;
+  adminLogin: (username: string, password?: string) => boolean;
   logout: () => void;
   updateBalance: (newBalance: number) => void;
 }
@@ -13,27 +14,30 @@ interface AuthState {
 export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
-      user: {
-        id: 'u1',
-        username: 'ArjunK',
-        role: 'user',
-        balance: 100000.50,
-        bettingEnabled: true,
-        status: 'active'
-      },
+      user: null, // Default to null, start unauthenticated
       isAdmin: false,
-      login: (username) => {
-        if (username.toLowerCase().includes('admin')) {
+    login: (username, password) => {
+        // Any normal user login
+        // Real credentials verification
+        if ((username === 'user1' && password === 'user123') || (username === 'test' && password === 'test')) {
+           set({
+            user: { id: `u_${Date.now()}`, username, role: 'user', balance: 0, bettingEnabled: true, status: 'active' },
+            isAdmin: false
+          });
+          return true;
+        }
+        return false;
+      },
+      adminLogin: (username, password) => {
+        // Real credentials verification
+        if (username === 'admin' && password === 'admin123') {
           set({
             user: { id: 'a1', username, role: 'superadmin', balance: 0, bettingEnabled: true, status: 'active' },
             isAdmin: true
           });
-        } else {
-          set({
-            user: { id: 'u1', username, role: 'user', balance: 50000, bettingEnabled: true, status: 'active' },
-            isAdmin: false
-          });
+          return true;
         }
+        return false;
       },
       logout: () => set({ user: null, isAdmin: false }),
       updateBalance: (newBalance) => set((state) => ({
@@ -61,11 +65,15 @@ interface BetSlipState {
   clearSlip: () => void;
   stake: number;
   setStake: (stake: number) => void;
+  isOpen: boolean;
+  setIsOpen: (isOpen: boolean) => void;
 }
 
 export const useBetSlipStore = create<BetSlipState>((set) => ({
   selections: [],
   stake: 100,
+  isOpen: false,
+  setIsOpen: (isOpen) => set({ isOpen }),
   addSelection: (selection) => set((state) => {
     const exists = state.selections.some(s => s.selectionId === selection.selectionId);
     if (exists) {

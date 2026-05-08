@@ -16,15 +16,26 @@ import UserManagement from './pages/admin/UserManagement';
 import RiskDashboard from './pages/admin/RiskDashboard';
 import TransactionQueue from './pages/admin/TransactionQueue';
 
+import WalletManagement from './pages/admin/WalletManagement';
+
 // Components
 import Header from './components/layout/Header';
 import MobileNav from './components/layout/MobileNav';
+
+import AdminLogin from './pages/admin/Login';
 
 const App = () => {
   const { user, isAdmin } = useAuthStore();
 
   if (!user) {
-    return <Login />;
+    return (
+      <BrowserRouter>
+        <Routes>
+          <Route path="/sgyt/login" element={<AdminLogin />} />
+          <Route path="*" element={<Login />} />
+        </Routes>
+      </BrowserRouter>
+    );
   }
 
   return (
@@ -34,7 +45,7 @@ const App = () => {
         
         <main className={cn(
           "pb-20 lg:pb-0 min-h-screen",
-          isAdmin ? "lg:ml-64 p-8 bg-[#0A0C10]" : "container max-w-[1400px] mx-auto p-0 sm:p-4"
+          isAdmin ? "lg:ml-64 p-8 bg-[#0B0D14]" : "container max-w-[1400px] mx-auto p-0 sm:p-4"
         )}>
           <Routes>
             {/* User Routes */}
@@ -47,7 +58,8 @@ const App = () => {
             <Route path="/sgyt" element={isAdmin ? <AdminDashboard /> : <Navigate to="/" />} />
             <Route path="/sgyt/users" element={isAdmin ? <UserManagement /> : <Navigate to="/" />} />
             <Route path="/sgyt/risk" element={isAdmin ? <RiskDashboard /> : <Navigate to="/" />} />
-            <Route path="/sgyt/wallet" element={isAdmin ? <TransactionQueue /> : <Navigate to="/" />} />
+            <Route path="/sgyt/wallet/all" element={isAdmin ? <WalletManagement /> : <Navigate to="/" />} />
+            <Route path="/sgyt/transactions" element={isAdmin ? <TransactionQueue /> : <Navigate to="/" />} />
           </Routes>
         </main>
 

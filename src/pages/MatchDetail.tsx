@@ -239,7 +239,7 @@ export default function MatchDetail() {
                              {market.selections.map((selection) => {
                                const isSelected = selections.some(s => s.selectionId === selection.id);
                                return (
-                                   <div className="flex flex-col w-full group">
+                                   <div key={selection.id} className="flex flex-col w-full group">
                                      <div className="flex items-center justify-between p-2.5 transition-all">
                                        <div className="flex-1 min-w-0 pr-4">
                                          <h4 className="text-[11px] font-black text-[#E4E6EB] uppercase italic tracking-tight group-hover:text-emerald-400 transition-colors">{selection.name}</h4>
